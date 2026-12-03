@@ -332,6 +332,8 @@ a {
   justify-content: center;
   width: 44px;
   height: 44px;
+  flex: 0 0 44px;
+  color: inherit;
 }
 
 .content-footer a {
