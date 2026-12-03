@@ -79,7 +79,6 @@ body {
 
   .sky-light::after {
     background: #e2ebfb;
-    mask-image: radial-gradient(circle at 70% 27%, transparent 0 46%, #000 48%);
   }
 }
 
