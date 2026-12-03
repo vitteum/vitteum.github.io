@@ -1,0 +1,53 @@
+.sky-light {
+  --disc-highlight: #fff3d5;
+  --disc-color: #ffdc98;
+  --glow: 236 168 68;
+  position: absolute;
+  top: max(clamp(12px, 2.8vh, 28px), env(safe-area-inset-top, 0px));
+  right: max(clamp(12px, 2.4vw, 30px), env(safe-area-inset-right, 0px));
+  width: clamp(48px, 7vw, 88px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.sky-light::before,
+.sky-light::after {
+  content: "";
+  position: absolute;
+}
+
+.sky-light::before {
+  inset: -75% -75% -210% -210%;
+  background:
+    radial-gradient(circle closest-side at 67.5% 32.5%,
+      rgb(var(--glow) / 18%), rgb(var(--glow) / 9%) 58%, transparent 100%),
+    radial-gradient(ellipse at 67.5% 32.5%,
+      rgb(var(--glow) / 7%), transparent 68%);
+}
+
+.sky-light::after {
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, var(--disc-highlight), var(--disc-color));
+}
+
+@media (prefers-color-scheme: dark) {
+  .sky-light {
+    --disc-highlight: #f5f7ff;
+    --disc-color: #d5e1f4;
+    --glow: 168 200 245;
+  }
+}
+
+.top .sky-light {
+  top: 8px;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  width: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 640px) {
+  .top .sky-light {
+    top: 22px;
+    right: max(22px, env(safe-area-inset-right, 0px));
+  }
+}
