@@ -66,7 +66,7 @@
   <!-- CSS -->
 <link
   rel="stylesheet"
-  href="{{ '/content.css?v=11' | relative_url }}"
+  href="{{ '/content.css?v=12' | relative_url }}"
 >
 
 </head>
@@ -167,22 +167,31 @@
 
   <footer class="content-footer">
 
-    <div class="footer-links">
-      <a
-        href="https://www.instagram.com/vitteum"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="instagram-link"
-        aria-label="{% if lang == 'en' %}Vitteum on Instagram (opens in a new tab){% else %}빛틈 인스타그램 (새 창){% endif %}"
-      >
-        {% include instagram-icon.html %}
-      </a>
-      {% include language.html %}
+    <div class="footer-bar">
+      <div class="footer-links">
+        <a
+          href="https://www.instagram.com/vitteum"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram-link"
+          aria-label="{% if lang == 'en' %}Vitteum on Instagram (opens in a new tab){% else %}빛틈 인스타그램 (새 창){% endif %}"
+        >
+          {% include instagram-icon.html %}
+        </a>
+        {% include language.html %}
+      </div>
+
+      <span>
+        © {{ publisher }}
+      </span>
     </div>
 
-    <span>
-      © {{ publisher }}
-    </span>
+    <div class="footer-sea" aria-hidden="true">
+      {% include sea-waves.html %}
+      <div class="footer-duck-drift">
+        <img src="{{ '/media/odok-floating.png' | relative_url }}" alt="" width="900" height="608" loading="lazy">
+      </div>
+    </div>
 
   </footer>
 
