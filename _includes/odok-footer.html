@@ -11,12 +11,13 @@
   {% when 'notes' %}
     {% assign illustrations = 'footer-reading,pencil,cup' | split: ',' %}
   {% when 'about' %}
-    {% assign illustrations = 'smile,plant' | split: ',' %}
+    {% assign illustrations = 'plant' | split: ',' %}
   {% when '404.html' %}
-    {% assign illustrations = 'tears' | split: ',' %}
+    {% assign illustrations = nil %}
   {% else %}
     {% assign illustrations = 'footer-reading' | split: ',' %}
 {% endcase %}
+{% if illustrations %}
 <div class="footer-shore" aria-hidden="true">
   <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
     <path class="shore-sand" d="M0 31C122 21 231 36 350 33c128-4 195-17 320-14 143 4 171 16 314 12 89-2 159-14 216-12v91H0Z"/>
@@ -24,9 +25,10 @@
   </svg>
   <div class="shore-illustrations">
     {% for illustration in illustrations %}
-      <img class="{% if forloop.first %}shore-character{% else %}shore-prop{% endif %}"
+      <img class="{% if forloop.first and sections[1] != 'about' %}shore-character{% else %}shore-prop{% endif %}"
            src="{{ '/media/odok-' | append: illustration | append: '.png' | relative_url }}"
            alt="" loading="lazy">
     {% endfor %}
   </div>
 </div>
+{% endif %}
