@@ -4,12 +4,12 @@
     {% if page.layout == 'book' %}
       {% assign illustrations = 'footer-reading,open-book' | split: ',' %}
     {% else %}
-      {% assign illustrations = 'footer-reading,book-stack' | split: ',' %}
+      {% assign illustrations = 'footer-reading' | split: ',' %}
     {% endif %}
   {% when 'tour' %}
-    {% assign illustrations = 'resting,clovers' | split: ',' %}
+    {% assign illustrations = 'clovers' | split: ',' %}
   {% when 'notes' %}
-    {% assign illustrations = 'footer-reading,pencil,cup' | split: ',' %}
+    {% assign illustrations = 'cup' | split: ',' %}
   {% when 'about' %}
     {% assign illustrations = 'plant' | split: ',' %}
   {% when '404.html' %}
@@ -25,7 +25,7 @@
   </svg>
   <div class="shore-illustrations">
     {% for illustration in illustrations %}
-      <img class="{% if forloop.first and sections[1] != 'about' %}shore-character{% else %}shore-prop{% endif %}"
+      <img class="{% if illustration == 'footer-reading' %}shore-character{% else %}shore-prop{% endif %}"
            src="{{ '/media/odok-' | append: illustration | append: '.png' | relative_url }}"
            alt="" loading="lazy">
     {% endfor %}
