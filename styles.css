@@ -91,18 +91,6 @@ body {
 
 
 /* ========================================
-   오리 좌우 이동
-======================================== */
-
-.duck-float {
-  display: block;
-  width: 100%;
-
-  animation: duckDrift 17s ease-in-out infinite;
-}
-
-
-/* ========================================
    오리 몸 기울기
 ======================================== */
 
@@ -111,7 +99,7 @@ body {
   display: block;
   width: 100%;
 
-  transform-origin: 50% 78%;
+  transform-origin: center;
 
   animation: duckWobble var(--swell-cycle);
 }
@@ -130,16 +118,6 @@ body {
 .duck-link:hover .duck,
 .duck-link:focus-visible .duck {
   scale: 1.04;
-}
-
-/* ========================================
-   오리 좌우 이동 애니메이션
-======================================== */
-
-@keyframes duckDrift {
-  0%, 100% { transform: translate(0, 0); }
-  30% { transform: translateX(8px); }
-  65% { transform: translateX(-5px); }
 }
 
 @keyframes duckWobble {
@@ -314,7 +292,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
 
   .duck-link,
-  .duck-float,
   .duck,
   .wave-back,
   .wave-middle,
