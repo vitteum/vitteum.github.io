@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://www.vitteum.com/thumbnail.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"빛틈","alternateName":"Vitteum","url":"https://www.vitteum.com/","logo":"https://www.vitteum.com/logo.png","description":{{ page.description | jsonify }},"sameAs":["https://www.instagram.com/vitteum"]}</script>
   {% include language.html head=true %}
-  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/styles.css?v=15">
 </head>
 <body>
   <main class="stage" aria-label="{{ page.publisher }}">
@@ -41,35 +41,38 @@
       <img src="/logo.png" alt="{{ page.title }}" width="90" height="104">
     </picture>
     {% endif %}
-<!-- 물 위에서 움직이는 오리 -->
-<a
-  class="duck-link"
-  href="{{ page.books_url }}"
-  aria-label="{{ page.books_label }}"
-  title="{{ page.books_label }}"
->
-  <span class="duck-float">
-    <picture class="duck">
-      <source
-        srcset="/duck_white.png"
-        media="(prefers-color-scheme: dark)"
-      >
-      <img
-        src="/duck.png"
-        alt=""
-        aria-hidden="true"
-      >
-    </picture>
-  </span>
-</a>
+    <a class="duck-link" href="{{ page.books_url }}" aria-label="{{ page.books_label }}" title="{{ page.books_label }}">
+      <span class="duck-float">
+        <span class="duck">
+          <img src="/media/odok-floating.png" alt="" width="900" height="608">
+          <svg class="duck-ripples" viewBox="0 0 900 608" aria-hidden="true">
+            <path d="M48 270q10 55 80 72m-104-46q13 37 51 55M147 509q-24 26-26 56m-9-45q-15 19-18 43M301 599q68-5 117-46m-104 63q31-2 54-11M719 516q39-8 65-28m92-126q14 24 6 47"/>
+          </svg>
+        </span>
+      </span>
+    </a>
     <div class="wave-container" aria-hidden="true">
-      <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
-        <defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
-        <g class="parallax">
-          <use href="#gentle-wave" x="48" y="0"/>
-          <use href="#gentle-wave" x="48" y="3"/>
-          <use href="#gentle-wave" x="48" y="5"/>
-          <use href="#gentle-wave" x="48" y="7"/>
+      <svg class="waves" viewBox="0 0 1200 260" preserveAspectRatio="none">
+        <defs>
+          <path id="sea-line" d="M0 63C78 40 118 37 181 55s110 31 183 7c61-20 105-24 157-9 48 14 78 36 130 30 65-7 93-41 157-40 62 1 103 34 166 34 78 0 148 9 226-14"/>
+          <path id="sea-fill" d="M0 63C78 40 118 37 181 55s110 31 183 7c61-20 105-24 157-9 48 14 78 36 130 30 65-7 93-41 157-40 62 1 103 34 166 34 78 0 148 9 226-14V260H0Z"/>
+          <path id="sea-patches" d="M38 222c25-13 64-13 91-4 17 6 12 19-9 23-33 7-99-6-82-19Zm117 18c16-10 41-10 53-4 9 5 4 14-13 16-25 5-53-4-40-12Zm708-26c14-9 37-10 50-4 9 4 5 14-12 17-20 3-52-3-38-13Zm64 23c24-13 62-18 96-13 33 4 42 17 27 26-24 14-151 1-123-13Z"/>
+        </defs>
+        <g class="wave-back">
+          <use href="#sea-fill"/>
+          <use href="#sea-fill" x="1200"/>
+        </g>
+        <g class="wave-middle">
+          <use href="#sea-fill" y="13"/>
+          <use href="#sea-fill" x="1200" y="13"/>
+        </g>
+        <g class="wave-motion">
+          <use href="#sea-fill" class="sea" y="29"/>
+          <use href="#sea-fill" class="sea" x="1200" y="29"/>
+          <use href="#sea-line" class="sea-edge" y="29"/>
+          <use href="#sea-line" class="sea-edge" x="1200" y="29"/>
+          <use href="#sea-patches" class="sea-patches"/>
+          <use href="#sea-patches" class="sea-patches" x="1200"/>
         </g>
       </svg>
     </div>

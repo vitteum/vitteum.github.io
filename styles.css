@@ -26,6 +26,13 @@ body {
 ======================================== */
 
 .stage {
+  --swell-cycle: 6.8s ease-in-out infinite -0.9s;
+  --sea-height: clamp(170px, 37vh, 330px);
+  --sea-color: #49bfdf;
+  --sea-accent: #04a9cf;
+  --sea-back: #b7e8f1;
+  --sea-middle: #78d1e8;
+  --foam-color: #fff;
   position: relative;
   height: calc(100vh - 50px);
   height: calc(100dvh - 50px);
@@ -65,10 +72,10 @@ body {
 .duck-link {
   position: absolute;
 
-  bottom: 120px;
+  bottom: calc(var(--sea-height) * 0.18);
   left: 50%;
 
-  width: 100px;
+  width: clamp(119px, min(35.7vw, 34vh), 211px);
 
   transform: translateX(-50%);
 
@@ -78,6 +85,8 @@ body {
   cursor: pointer;
 
   outline-offset: 8px;
+  --swell-height: 12px;
+  animation: swellLift var(--swell-cycle);
 }
 
 
@@ -89,7 +98,7 @@ body {
   display: block;
   width: 100%;
 
-  animation: duckDrift 8s ease-in-out infinite;
+  animation: duckDrift 17s ease-in-out infinite;
 }
 
 
@@ -98,14 +107,13 @@ body {
 ======================================== */
 
 .duck {
+  position: relative;
   display: block;
   width: 100%;
 
   transform-origin: 50% 78%;
 
-  animation: duckWobble 6.3s ease-in-out infinite;
-
-  transition: filter 0.25s ease;
+  animation: duckWobble var(--swell-cycle);
 }
 
 .duck img {
@@ -121,99 +129,23 @@ body {
 
 .duck-link:hover .duck,
 .duck-link:focus-visible .duck {
-  animation: duckWiggle 0.5s ease-in-out infinite alternate;
+  scale: 1.04;
 }
-
-.duck-link:hover .duck img,
-.duck-link:focus-visible .duck img {
-  filter: brightness(0.8);
-}
-
 
 /* ========================================
    오리 좌우 이동 애니메이션
 ======================================== */
 
 @keyframes duckDrift {
-
-  0% {
-    transform: translate(0, 0);
-  }
-
-  15% {
-    transform: translate(5px, -3px);
-  }
-
-  35% {
-    transform: translate(12px, 1px);
-  }
-
-  55% {
-    transform: translate(7px, 4px);
-  }
-
-  75% {
-    transform: translate(-5px, 1px);
-  }
-
-  90% {
-    transform: translate(-2px, -2px);
-  }
-
-  100% {
-    transform: translate(0, 0);
-  }
-
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translateX(8px); }
+  65% { transform: translateX(-5px); }
 }
-
-
-/* ========================================
-   오리 기우뚱 애니메이션
-======================================== */
 
 @keyframes duckWobble {
-
-  0% {
-    transform: rotate(-3deg);
-  }
-
-  20% {
-    transform: rotate(2deg);
-  }
-
-  40% {
-    transform: rotate(4deg);
-  }
-
-  60% {
-    transform: rotate(-2deg);
-  }
-
-  80% {
-    transform: rotate(-4deg);
-  }
-
-  100% {
-    transform: rotate(-3deg);
-  }
-
-}
-
-
-/* ========================================
-   마우스 올렸을 때 오리 움직임
-======================================== */
-
-@keyframes duckWiggle {
-
-  from {
-    transform: scale(1.08) rotate(-6deg);
-  }
-
-  to {
-    transform: scale(1.08) rotate(6deg);
-  }
-
+  0%, 100% { transform: rotate(-1deg); }
+  25% { transform: rotate(2.5deg); }
+  75% { transform: rotate(-3deg); }
 }
 
 
@@ -231,58 +163,70 @@ body {
 
 .waves {
   display: block;
-  width: calc(100% + 1.3px);
-  height: 200px;
+  width: 100%;
+  height: var(--sea-height);
+}
+
+.wave-motion {
+  --swell-height: 12px;
+  animation: seaFlow 20s linear infinite -3s, swellLift var(--swell-cycle);
+}
+
+.wave-back {
+  fill: var(--sea-back);
+  --swell-height: 6px;
+  animation: seaFlow 13s linear infinite -3s, swellLift 7.6s ease-in-out infinite -4s;
+}
+
+.wave-middle {
+  fill: var(--sea-middle);
+  --swell-height: 9px;
+  animation: seaFlow 16s linear infinite -2s reverse, swellLift 8.4s ease-in-out infinite -2.5s;
+}
+
+.sea {
+  fill: var(--sea-color);
+}
+
+.sea-edge,
+.duck-ripples path {
+  fill: none;
+  stroke: var(--foam-color);
+  stroke-linecap: round;
+}
+
+.sea-edge {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 3px;
 }
 
 
-/* ========================================
-   파도 움직임
-======================================== */
-
-.parallax > use {
-  fill: rgba(128, 128, 128, 0.5);
-
-  animation: moveWaves 25s
-    cubic-bezier(0.55, 0.5, 0.45, 0.5)
-    infinite;
+.sea-patches {
+  fill: var(--sea-accent);
 }
 
-.parallax > use:nth-child(1) {
-  animation-delay: -2s;
-  animation-duration: 7s;
+.duck-ripples {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.parallax > use:nth-child(2) {
-  animation-delay: -3s;
-  animation-duration: 10s;
-}
-
-.parallax > use:nth-child(3) {
-  animation-delay: -4s;
-  animation-duration: 13s;
-}
-
-.parallax > use:nth-child(4) {
-  animation-delay: -5s;
-  animation-duration: 20s;
+.duck-ripples path {
+  stroke-width: 10px;
+  opacity: 0.92;
 }
 
 
-/* ========================================
-   파도 애니메이션
-======================================== */
+@keyframes swellLift {
+  0%, 100% { translate: 0 var(--swell-height); }
+  50% { translate: 0 calc(-1 * var(--swell-height)); }
+}
 
-@keyframes moveWaves {
-
-  0% {
-    transform: translate3d(-90px, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(85px, 0, 0);
-  }
-
+@keyframes seaFlow {
+  to { transform: translateX(-1200px); }
 }
 
 
@@ -352,8 +296,12 @@ footer {
     color: #fff;
   }
 
-  .parallax > use {
-    fill: rgba(255, 255, 255, 0.5);
+  .stage {
+    --sea-color: #17627c;
+    --sea-accent: #104b64;
+    --sea-back: #244658;
+    --sea-middle: #30788e;
+    --foam-color: #c5edf4;
   }
 
 }
@@ -365,16 +313,13 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
 
+  .duck-link,
   .duck-float,
   .duck,
-  .duck-link:hover .duck,
-  .duck-link:focus-visible .duck,
-  .parallax > use {
+  .wave-back,
+  .wave-middle,
+  .wave-motion {
     animation: none;
-  }
-
-  .duck {
-    transition: none;
   }
 
 }

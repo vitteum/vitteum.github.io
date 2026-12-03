@@ -64,11 +64,6 @@ a {
   object-fit: contain;
 }
 
-.top .duck-link:hover {
-  opacity: 0.65;
-}
-
-
 /* ========================================
    중앙 빛틈 로고
 ======================================== */
@@ -488,23 +483,21 @@ a {
 }
 /* 상단 왼쪽 오리 크기 조정 */
 .top .duck-link {
-  width: 36px;
-  flex: 0 0 36px;
-}
-
-.top .duck-link img {
-  width: 36px;
-  height: auto;
+  width: 50px;
+  flex: 0 0 50px;
 }
 
 @media (max-width: 640px) {
   .top .duck-link {
-    width: 28px;
-    flex-basis: 28px;
+    width: 38px;
+    flex-basis: 38px;
   }
+}
 
-  .top .duck-link img {
-    width: 28px;
+@media (max-width: 420px) {
+  .top .duck-link {
+    width: 32px;
+    flex-basis: 32px;
   }
 }
 /* ========================================
@@ -605,15 +598,4 @@ a {
   .content .book-grid .book-card img {
     max-width: 100%;
   }
-}
-/* ========================================
-   다크 모드 - 헤더 오리 색상 변경
-======================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  .top .duck-link img {
-    filter: invert(1);
-  }
-
 }
