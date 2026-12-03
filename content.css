@@ -307,10 +307,11 @@ a {
    하단 푸터
 ======================================== */
 
-.footer-bar {
+.content-footer {
+  border-top: 1px solid #ddd;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 8px 30px;
+  padding: 25px 30px 45px;
 
   display: flex;
   justify-content: space-between;
@@ -336,94 +337,6 @@ a {
 
 .content-footer a {
   text-decoration: none;
-}
-
-
-.footer-sea {
-  --sea-color: #49bfdf;
-  --sea-accent: #04a9cf;
-  --sea-back: #b7e8f1;
-  --sea-middle: #78d1e8;
-  --foam-color: #fff;
-  position: relative;
-  overflow: hidden;
-}
-
-.footer-sea .waves {
-  display: block;
-  width: 100%;
-  height: clamp(72px, 11vw, 108px);
-}
-
-.footer-sea .wave-back {
-  fill: var(--sea-back);
-  animation: footerWaveFlow 18s linear infinite -4s;
-}
-
-.footer-sea .wave-middle {
-  fill: var(--sea-middle);
-  animation: footerWaveFlow 22s linear infinite -2s reverse;
-}
-
-.footer-sea .wave-motion {
-  animation: footerWaveFlow 28s linear infinite -3s;
-}
-
-.footer-sea .sea {
-  fill: var(--sea-color);
-}
-
-.footer-sea .sea-edge {
-  fill: none;
-  stroke: var(--foam-color);
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}
-
-.footer-sea .sea-patches {
-  fill: var(--sea-accent);
-}
-
-.footer-duck-drift {
-  position: absolute;
-  inset: auto clamp(12px, 5vw, 72px) 9px;
-  animation: footerDuckDrift 32s ease-in-out infinite alternate;
-}
-
-.footer-duck-drift img {
-  display: block;
-  width: clamp(53px, 8vw, 82px);
-  height: auto;
-  transform: translateX(-50%);
-  animation: footerDuckBob 5s ease-in-out infinite;
-}
-
-@keyframes footerWaveFlow {
-  to { transform: translateX(-1200px); }
-}
-
-@keyframes footerDuckDrift {
-  from { translate: 13% 0; }
-  to { translate: 87% 0; }
-}
-
-@keyframes footerDuckBob {
-  0%, 100% { translate: 0 -2px; rotate: -2deg; }
-  50% { translate: 0 3px; rotate: 2deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-sea .wave-back,
-  .footer-sea .wave-middle,
-  .footer-sea .wave-motion,
-  .footer-duck-drift,
-  .footer-duck-drift img {
-    animation: none;
-  }
-
-  .footer-duck-drift {
-    translate: 50% 0;
-  }
 }
 
 
@@ -544,16 +457,9 @@ a {
   }
 
   .top,
-  .note-row {
+  .note-row,
+  .content-footer {
     border-color: #444;
-  }
-
-  .footer-sea {
-    --sea-color: #17627c;
-    --sea-accent: #104b64;
-    --sea-back: #244658;
-    --sea-middle: #30788e;
-    --foam-color: #c5edf4;
   }
 
   .eyebrow,
