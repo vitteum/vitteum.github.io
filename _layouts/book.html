@@ -34,6 +34,11 @@ layout: default
         {{ page.author }}{% if page.lang != 'en' %} 지음{% endif %}{% if page.translator %} · {% if page.lang == 'en' %}Translated by {{ page.translator }}{% else %}{{ page.translator }} 옮김{% endif %}{% endif %}
       </p>
 
+      {% assign summary = page.summary | strip %}
+      {% if summary != empty %}
+        <p>{{ summary | escape }}</p>
+      {% endif %}
+
       <dl>
 
         <dt>{% if page.lang == 'en' %}Publisher{% else %}출판사{% endif %}</dt>
@@ -75,9 +80,21 @@ layout: default
           </dd>
         {% endif %}
 
-        {% if edition.isbn %}
-          <dt>ISBN</dt>
-          <dd>{{ edition.isbn }}</dd>
+        {% assign print_isbn = edition.isbn | strip %}
+        {% if print_isbn != empty %}
+          <dt>{% if page.lang == 'en' %}Print ISBN{% else %}종이책 ISBN{% endif %}</dt>
+          <dd>{{ print_isbn | escape }}</dd>
+        {% endif %}
+
+        {% assign ebook_isbn = edition.ebook_isbn | strip %}
+        {% if ebook_isbn != empty %}
+          <dt>{% if page.lang == 'en' %}E-book ISBN{% else %}전자책 ISBN{% endif %}</dt>
+          <dd>{{ ebook_isbn | escape }}</dd>
+        {% endif %}
+
+        {% if edition.ebook_publication_date %}
+          <dt>{% if page.lang == 'en' %}E-book publication date{% else %}전자책 출간일{% endif %}</dt>
+          <dd>{% if page.lang == 'en' %}{{ edition.ebook_publication_date | date: '%B %-d, %Y' }}{% else %}{{ edition.ebook_publication_date | date: '%Y.%m.%d' }}{% endif %}</dd>
         {% endif %}
 
         {% if page.original_title %}
@@ -287,39 +304,66 @@ layout: default
 
 <!-- 검색엔진용 도서 구조화 데이터 -->
 
-<script type="application/ld+json">
+{% assign book_url = edition.url | default: page.url | absolute_url %}
+{% assign book_title = edition.title | default: page.title %}
+{% assign book_description = page.summary | default: page.description | strip %}
+{% assign formats = 'print,ebook' | split: ',' %}
+{% capture book_data %}
 {
   "@context": "https://schema.org",
-  "@type": "Book",
-  "inLanguage": "ko",
-  "name": {{ page.title | jsonify }},
-  "author": {
-    "@type": "Person",
-    "name": {{ page.author | jsonify }}
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "{% if page.lang == 'en' %}Vitteum{% else %}빛틈{% endif %}",
-    "url": "https://www.vitteum.com"
-  },
-  "url": {{ page.url | absolute_url | jsonify }}
-  {% if edition.isbn %},
-  "isbn": {{ edition.isbn | jsonify }}
-  {% endif %}
-  {% if edition.publication_date %},
-  "datePublished": {{ edition.publication_date | date: '%Y-%m-%d' | jsonify }}
-  {% endif %}
-  {% if edition.cover %},
-  "image": {{ edition.cover | absolute_url | jsonify }}
-  {% endif %}
-  {% if page.description %},
-  "description": {{ page.description | jsonify }}
-  {% endif %}
-  {% if page.translator %},
-  "translator": {
-    "@type": "Person",
-    "name": {{ page.translator | jsonify }}
-  }
-  {% endif %}
+  "@graph": [
+    {% for book_format in formats %}
+      {% if book_format == 'ebook' %}
+        {% if ebook_isbn == empty %}{% continue %}{% endif %},
+        {% assign isbn = ebook_isbn %}
+        {% assign date_published = edition.ebook_publication_date %}
+        {% assign schema_format = 'https://schema.org/EBook' %}
+      {% else %}
+        {% assign isbn = print_isbn %}
+        {% assign date_published = edition.publication_date %}
+        {% assign schema_format = 'https://schema.org/Hardcover' %}
+      {% endif %}
+      {
+        "@type": "Book",
+        "@id": {{ book_url | append: '#' | append: book_format | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "name": {{ book_title | jsonify }},
+        "inLanguage": {{ site.lang | jsonify }},
+        "publisher": {
+          "@type": "Organization",
+          "name": {{ site.title | jsonify }},
+          "url": {{ '/' | absolute_url | jsonify }}
+        }
+        {% if book_format == 'ebook' or edition.format contains '양장' %},
+        "bookFormat": {{ schema_format | jsonify }}
+        {% endif %}
+        {% if isbn != empty %},
+        "isbn": {{ isbn | jsonify }}
+        {% endif %}
+        {% if date_published %},
+        "datePublished": {{ date_published | date: '%Y-%m-%d' | jsonify }}
+        {% endif %}
+        {% if edition.cover %},
+        "image": {{ edition.cover | absolute_url | jsonify }}
+        {% endif %}
+        {% if book_description != empty %},
+        "description": {{ book_description | jsonify }}
+        {% endif %}
+        {% if page.author and page.author != empty %},
+        "author": {
+          "@type": "Person",
+          "name": {{ page.author | jsonify }}
+        }
+        {% endif %}
+        {% if page.translator and page.translator != empty %},
+        "translator": {
+          "@type": "Person",
+          "name": {{ page.translator | jsonify }}
+        }
+        {% endif %}
+      }
+    {% endfor %}
+  ]
 }
-</script>
+{% endcapture %}
+<script type="application/ld+json">{{ book_data | replace: '<', '\u003c' }}</script>

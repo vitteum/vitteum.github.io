@@ -10,6 +10,7 @@ translator: Jeonghun Ham
 publication_date: 2026-06-22
 format: 125 × 188 mm · Hardcover
 cover: /media/out-of-the-shadows-cover.png
+summary: Clinical psychologist Walt Odets draws on gay men’s stories to explore how stigma and loss shape intimacy and how we might reimagine love and relationships.
 description: Vitteum’s Korean edition of Walt Odets’s book on gay men’s lives, intimacy, desire, and relationships.
 table_of_contents: |-
   Korean edition forewords and a note to readers
@@ -46,6 +47,9 @@ external_reviews:
   - source: Brunch
     title: When being comfortable isn’t enough (in Korean)
     url: https://brunch.co.kr/@m8ner/129
+related_content:
+  - title: "Beyond “Just Something Casual”: Asking About Love Again"
+    url: https://www.vitteum.com/en/notes/2026-11-06/
 ---
 **Korean edition · 우리는 왜 사랑을 견디지 못하는가**
 

@@ -46,8 +46,16 @@ content:
             - forthcoming
 
       - name: isbn
-        label: ISBN
+        label: 종이책 ISBN
         type: string
+
+      - name: ebook_isbn
+        label: 전자책 ISBN
+        type: string
+
+      - name: ebook_publication_date
+        label: 전자책 출간일
+        type: date
 
       - name: price
         label: 정가
@@ -64,6 +72,11 @@ content:
       - name: cover
         label: 표지 이미지
         type: image
+
+      - name: summary
+        label: 한 문장 소개
+        description: 도서 상세 제목 아래에 표시됩니다. 책의 주제나 읽을 이유를 짧게 적어 주세요.
+        type: text
 
       - name: description
         label: 검색엔진 설명

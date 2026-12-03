@@ -6,10 +6,14 @@ author: 월트 오데츠
 translator: 함정훈
 publication_date: 2026-06-22
 status: published
+isbn: "9791199930407"
+ebook_isbn: "9791199930414"
+ebook_publication_date: 2026-11-02
 price: 32000
 pages: 592
 format: 125 × 188mm · 양장
 cover: /media/out-of-the-shadows-cover.png
+summary: 임상심리학자 월트 오데츠가 게이 남성들의 이야기를 통해 낙인과 상실이 친밀감에 남긴 흔적을 살피고, 사랑과 관계를 새롭게 상상한다.
 description: 월트 오데츠가 게이 남성의 삶과 욕망, 사랑과 관계를 탐구한 책. 함정훈 옮김, 빛틈 출판.
 keywords: 게이, 퀴어, 심리학, 사랑, 관계
 aladin: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=395532431&start=pcsearch_recen
@@ -133,7 +137,8 @@ external_reviews:
     title: 불편하지 않아 하는 것, 그것만으로 부족한
     url: https://brunch.co.kr/@m8ner/129
 related_content:
-  - {}
+  - title: “가벼운 관계만요”라는 말 뒤에서, 사랑을 다시 묻다
+    url: https://www.vitteum.com/notes/2026-11-06/
 ---
 사랑은 반드시 재발명되어야 한다.
 

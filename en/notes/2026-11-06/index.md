@@ -7,7 +7,7 @@ title: "Beyond “Just Something Casual”: Asking About Love Again"
 date: 2026-11-06
 description: An editor’s note on the Korean title of Walt Odets’s Out of the Shadows.
 ---
-*On publishing the Korean edition of* Out of the Shadows
+*On publishing the Korean edition of* [Out of the Shadows](/en/books/out-of-the-shadows/)
 
 **“Just something casual.” “I don’t date.”**
 
