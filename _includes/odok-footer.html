@@ -18,14 +18,14 @@
     {% assign illustrations = 'footer-reading' | split: ',' %}
 {% endcase %}
 {% if illustrations %}
-<div class="footer-shore" aria-hidden="true">
+<div class="footer-shore{% if illustrations contains 'footer-reading' %} footer-shore--reading{% endif %}" aria-hidden="true">
   <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
     <path class="shore-sand" d="M0 31C122 21 231 36 350 33c128-4 195-17 320-14 143 4 171 16 314 12 89-2 159-14 216-12v91H0Z"/>
     <path class="shore-dots" d="M76 61h1m16 13h1m21-19h1m165 26h1m14-7h1m20 12h1m585-23h1m17-10h1m13 15h1m209 14h1m16 8h1m13-16h1"/>
   </svg>
   <div class="shore-illustrations">
     {% for illustration in illustrations %}
-      <img class="{% if illustration == 'footer-reading' %}shore-character{% else %}shore-prop{% endif %}"
+      <img class="shore-art--{{ illustration }}"
            src="{{ '/media/odok-' | append: illustration | append: '.png' | relative_url }}"
            alt="" loading="lazy">
     {% endfor %}

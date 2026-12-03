@@ -343,7 +343,11 @@ a {
   --sand-color: #f4d8a4;
   --sand-dots: #c8a576;
   position: relative;
-  height: clamp(98px, 13vw, 142px);
+  height: clamp(85px, 11vw, 120px);
+}
+
+.footer-shore--reading {
+  height: clamp(134px, 17vw, 182px);
 }
 
 .footer-shore svg {
@@ -381,14 +385,26 @@ a {
   object-position: center bottom;
 }
 
-.shore-character {
-  height: clamp(72px, 10vw, 108px);
-  max-width: 47%;
+.shore-art--footer-reading {
+  height: clamp(108px, 13vw, 150px);
+  max-width: 45%;
 }
 
-.shore-prop {
-  height: clamp(27px, 5vw, 55px);
-  max-width: 17%;
+.shore-art--open-book {
+  height: clamp(32px, 4vw, 48px);
+  max-width: 24%;
+}
+
+.shore-art--clovers {
+  height: clamp(44px, 5.5vw, 64px);
+}
+
+.shore-art--cup {
+  height: clamp(25px, 3.3vw, 38px);
+}
+
+.shore-art--plant {
+  height: clamp(54px, 7vw, 78px);
 }
 
 
